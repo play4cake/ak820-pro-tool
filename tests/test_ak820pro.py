@@ -1,4 +1,6 @@
-"""Tests with a fake keyboard: the real one is never touched."""
+"""EN: Tests with a fake keyboard: the real one is never touched.
+RU: Тесты с поддельной клавиатурой: настоящая не трогается.
+"""
 import contextlib
 import io
 import os

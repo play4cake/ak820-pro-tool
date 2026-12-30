@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Clock and sleep timer of the Ajazz / Epomaker AK820 Pro keyboard, over the USB cable.
+"""EN: Clock and sleep timer of the Ajazz / Epomaker AK820 Pro keyboard, over the USB cable.
 
-  ak820pro.py time              set the clock on the screen to the time of this computer
-  ak820pro.py sleep 30          sleep timer: never, 1, 5 or 30 minutes
-  ak820pro.py list              show the keyboard, change nothing
+    ak820pro.py time              set the clock on the screen to the time of this computer
+    ak820pro.py sleep 30          sleep timer: never, 1, 5 or 30 minutes
+    ak820pro.py list              show the keyboard, change nothing
 
-Linux needs only Python. Windows and macOS also need: pip install hidapi
+  Linux needs only Python. Windows and macOS also need: pip install hidapi
+RU: Часы и таймер сна клавиатуры Ajazz / Epomaker AK820 Pro через кабель USB.
+
+    ak820pro.py time              поставить часы на экране по времени этого компьютера
+    ak820pro.py sleep 30          таймер сна: never (никогда), 1, 5 или 30 минут
+    ak820pro.py list              показать клавиатуру, ничего не менять
+
+  В Linux нужен только Python. В Windows и macOS нужен ещё пакет: pip install hidapi
 """
 import argparse
 import glob
@@ -18,8 +25,12 @@ from datetime import datetime
 VERSION = "0.1.0"
 VID = 0x0C45
 MODELS = {0x8009: "AK820 Pro", 0x800A: "AK820 Pro (v1.1)"}
-USAGE_PAGE = 0xFF13  # vendor channel for settings; typing goes through other interfaces
-INTERFACE = 3        # the same channel by number, if the system does not tell the usage page
+# EN: vendor channel for settings; typing goes through other interfaces
+# RU: канал производителя для настроек; набор текста идёт через другие интерфейсы
+USAGE_PAGE = 0xFF13
+# EN: the same channel by number, if the system does not tell the usage page
+# RU: тот же канал по номеру, если система не сообщает usage page
+INTERFACE = 3
 SIZE = 64
 SLEEP = {"never": 0, "1": 1, "5": 2, "30": 3}
 
@@ -37,7 +48,7 @@ def tr(en, ru):
     return ru if russian() else en
 
 
-# --- packets ---------------------------------------------------------------
+# --- packets · пакеты ---
 
 def control(command, b8, b2=0):
     p = bytearray(SIZE)
@@ -66,17 +77,22 @@ def time_packets(t):
 
 def sleep_packets(pid, name, response=3):
     value = SLEEP[name]
-    # 800a: byte 6 is the sleep timer, byte 8 is the key response level.
-    # 8009: the timer is known to be byte 8. Byte 6 gets the same value, so the timer
-    # is right even if this firmware uses the newer layout.
+    # EN: 800a: byte 6 is the sleep timer, byte 8 is the key response level.
+    #   8009: the timer is known to be byte 8. Byte 6 gets the same value, so the timer
+    #   is right even if this firmware uses the newer layout.
+    # RU: 800a: байт 6 это таймер сна, байт 8 это уровень отклика клавиш.
+    #   8009: известно, что таймер в байте 8. Байт 6 получает то же значение, поэтому таймер
+    #   верный, даже если в этой прошивке раскладка новее.
     b8 = value if pid == 0x8009 else response
     return [START, control(0x17, 1, 1), data({1: 1, 5: 1, 6: value, 8: b8}), SAVE]
 
 
-# --- access to the keyboard ------------------------------------------------
+# --- access to the keyboard · доступ к клавиатуре ---
 
 class LinuxHidraw:
-    """/dev/hidraw*, standard library only."""
+    """EN: /dev/hidraw*, standard library only.
+    RU: /dev/hidraw*, только стандартная библиотека.
+    """
 
     @staticmethod
     def find():
@@ -104,7 +120,9 @@ class LinuxHidraw:
 
     def write(self, packet):
         import fcntl
-        buf = bytearray(b"\0" + packet)  # the first byte is the report number, 0 here
+        # EN: the first byte is the report number, 0 here
+        # RU: первый байт это номер отчёта, здесь 0
+        buf = bytearray(b"\0" + packet)
         fcntl.ioctl(self.fd, self._request(0x06, len(buf)), buf)
 
     def read(self):
@@ -118,7 +136,9 @@ class LinuxHidraw:
 
 
 class Hidapi:
-    """Windows and macOS: the hidapi package."""
+    """EN: Windows and macOS: the hidapi package.
+    RU: Windows и macOS: пакет hidapi.
+    """
 
     @staticmethod
     def _module():
@@ -126,7 +146,7 @@ class Hidapi:
             import hid
         except ImportError:
             hid = None
-        if not hasattr(hid, "device"):  # another package is also called "hid"
+        if not hasattr(hid, "device"):  # another package is also called "hid" · другой пакет тоже называется "hid"
             raise Fail(tr("The hidapi package is missing. Install it: python -m pip install hidapi",
                           "Нет пакета hidapi. Установите: python -m pip install hidapi"))
         return hid
@@ -179,18 +199,20 @@ def send(dev, packets):
         dev.write(p)
         if p[0] == 0x04:
             try:
-                dev.read()  # the keyboard expects its reply to be read; a refusal is normal
+                # EN: the keyboard expects its reply to be read; a refusal is normal
+                # RU: клавиатура ждёт, что её ответ прочитают; отказ это нормально
+                dev.read()
             except OSError:
                 pass
         time.sleep(0.01)
     time.sleep(0.1)
 
 
-# --- commands --------------------------------------------------------------
+# --- commands · команды ---
 
 def parse(argv):
     ap = argparse.ArgumentParser(
-        prog="ak820pro.py", description=__doc__,
+        prog="ak820pro.py", description=tr(*__doc__[4:].replace("\n  ", "\n").split("\nRU: ")),
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", action="version", version="ak820-pro-tool " + VERSION)
     sub = ap.add_subparsers(dest="command", metavar="command")
@@ -227,7 +249,9 @@ def run(args):
         shown = path.decode(errors="replace") if isinstance(path, bytes) else path
         print("%s  %04x:%04x  %s" % (MODELS[pid], VID, pid, shown))
         return
-    build(args, pid)  # refuse wrong options before opening the keyboard
+    # EN: refuse wrong options before opening the keyboard
+    # RU: неверные параметры отклоняются до открытия клавиатуры
+    build(args, pid)
     try:
         dev = kind(path)
     except OSError as e:
