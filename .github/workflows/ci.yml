@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      AK820_LANG: en
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests (fake keyboard)
+        shell: bash
+        run: $(command -v python3 || command -v python) -m unittest discover -s tests -v
+      - name: Real device search with hidapi, no keyboard connected
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -m venv venv
+          vpy=venv/bin/python; [ -x "$vpy" ] || vpy=venv/Scripts/python.exe
+          "$vpy" -m pip install hidapi
+          out=$("$vpy" ak820pro.py list 2>&1) && exit 1
+          echo "$out"
+          grep -q "Keyboard not found" <<<"$out"
+
+  test-py38:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests on Python 3.8
+        run: python3 -m unittest discover -s tests -v

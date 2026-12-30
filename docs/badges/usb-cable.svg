@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="20" viewBox="0 0 92 20" role="img" aria-label="Works over the USB cable">
+  <title>Works over the USB cable</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="70" height="20" fill="#6b4fbb"/>
+  <path d="M7 4 V8 M15 4 V8 M5 8 H17 V11 Q17 14 11 14 Q5 14 5 11 Z M11 14 V17" fill="none" stroke="#ffe08a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="57.0" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="56" lengthAdjust="spacingAndGlyphs">USB cable</text>
+</svg>

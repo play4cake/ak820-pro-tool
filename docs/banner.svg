@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1d1740"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#9a5be0"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff"/></pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/><rect width="1280" height="320" fill="url(#dots)" opacity="0.13"/>
+  <g transform="translate(62 66)">
+    <rect width="290" height="188" rx="20" fill="#171233" stroke="#7cc4ff" stroke-width="7"/>
+    <g transform="translate(24 62) scale(0.92)"><rect x="0" y="0" width="22" height="22" rx="4" fill="#ffb84d"/><rect x="28" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="56" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="84" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="112" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="140" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="168" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="196" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="224" y="0" width="22" height="22" rx="4" fill="#3a3170"/><rect x="0" y="28" width="30" height="22" rx="4" fill="#3a3170"/><rect x="36" y="28" width="22" height="22" rx="4" fill="#3a3170"/><rect x="64" y="28" width="22" height="22" rx="4" fill="#3a3170"/><rect x="92" y="28" width="22" height="22" rx="4" fill="#3a3170"/><rect x="120" y="28" width="22" height="22" rx="4" fill="#3a3170"/><rect x="148" y="28" width="22" height="22" rx="4" fill="#3a3170"/><rect x="176" y="28" width="22" height="22" rx="4" fill="#3a3170"/><rect x="204" y="28" width="22" height="22" rx="4" fill="#3a3170"/><rect x="232" y="28" width="30" height="22" rx="4" fill="#3a3170"/><rect x="0" y="56" width="36" height="22" rx="4" fill="#3a3170"/><rect x="42" y="56" width="22" height="22" rx="4" fill="#3a3170"/><rect x="70" y="56" width="22" height="22" rx="4" fill="#3a3170"/><rect x="98" y="56" width="22" height="22" rx="4" fill="#3a3170"/><rect x="126" y="56" width="22" height="22" rx="4" fill="#3a3170"/><rect x="154" y="56" width="22" height="22" rx="4" fill="#3a3170"/><rect x="182" y="56" width="22" height="22" rx="4" fill="#3a3170"/><rect x="210" y="56" width="48" height="22" rx="4" fill="#3a3170"/><rect x="0" y="84" width="28" height="22" rx="4" fill="#3a3170"/><rect x="34" y="84" width="28" height="22" rx="4" fill="#3a3170"/><rect x="68" y="84" width="124" height="22" rx="4" fill="url(#cool)"/><rect x="198" y="84" width="28" height="22" rx="4" fill="#3a3170"/><rect x="232" y="84" width="28" height="22" rx="4" fill="#3a3170"/></g>
+    <rect x="196" y="14" width="76" height="38" rx="6" fill="#0d0b1c" stroke="#9a5be0" stroke-width="2.5"/>
+    <text x="234" y="40" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="19" font-weight="bold" fill="#5ee6a0" text-anchor="middle">11:19</text>
+    <circle cx="40" cy="33" r="13" fill="#ffb84d"/><circle cx="46" cy="28" r="12" fill="#171233"/>
+    <text x="66" y="40" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="17" fill="#ffb84d">30 min</text>
+  </g>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif">
+    <text x="410" y="148" font-size="58" font-weight="bold" fill="#ffffff">ak820-pro-tool</text>
+    <text x="413" y="198" font-size="26" fill="#d9d2ff">clock and sleep timer of the Ajazz AK820 Pro keyboard</text>
+    <text x="413" y="246" font-size="19" fill="#ffb84d">Linux · Windows · macOS · one Python script · no vendor app</text>
+  </g>
+</svg>
